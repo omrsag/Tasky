@@ -116,6 +116,11 @@ frontend origin.
 Backend configuration and database credentials are currently provided
 through alwaysdata environment variables and read using `process.env`.
 
+For local development, `npm run start:local` loads `backend/.env` using the
+built-in Node.js `--env-file` option before the server starts. This option
+requires Node.js 20.6.0 or newer. Environment variables already set in the
+terminal take precedence.
+
 ## 10. Not Used
 
 The MVP will not use:
