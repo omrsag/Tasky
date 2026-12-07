@@ -487,11 +487,7 @@ cd frontend
 npm ci
 ```
 
-Create a local .env.local file inside the frontend directory containing:
-
-```dotenv
-REACT_APP_API_URL=http://localhost:3001
-```
+Copy `frontend/.env.example` to `frontend/.env.local`. The template points `REACT_APP_API_URL` to the local backend at `http://localhost:3001`. Update the URL if your backend runs at a different address. Git ignores `frontend/.env.local`.
 
 Start the React application:
 
