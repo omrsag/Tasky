@@ -410,7 +410,7 @@ Tasky/
 ### Prerequisites
 
 - Git
-- Node.js and npm
+- Node.js 20.6.0 or newer and npm
 - MySQL or a compatible MariaDB installation
 - A modern desktop browser
 
@@ -457,22 +457,11 @@ The backend reads its configuration from environment variables.
 | FRONTEND_URL | Allowed frontend origin | http://localhost:3000 |
 | PORT | Backend port | 3001 |
 
-For example, using Bash:
+Copy `backend/.env.example` to `backend/.env`, then set `DB_PASSWORD` to your local database password and adjust the other values for your setup. Quote values containing `#` so Node.js reads the full value.
 
-```bash
-export DB_HOST=localhost
-export DB_USER=tasky_app
-read -rs -p "Database password: " DB_PASSWORD
-export DB_PASSWORD
-export DB_NAME=tasky
-export DB_PORT=3306
-export FRONTEND_URL=http://localhost:3000
-export PORT=3001
-```
+Git ignores `backend/.env`. Never commit database credentials or other secrets to the repository.
 
-The backend does not automatically load .env files.
-
-Never commit database credentials or other secrets to the repository.
+Variables already set in the terminal take precedence over values in the file. Start with a fresh terminal if you previously exported the same variables.
 
 ### 4. Install and Start the Backend
 
@@ -480,7 +469,7 @@ Never commit database credentials or other secrets to the repository.
 cd backend
 npm ci
 npx tsc
-node dist/server.js
+npm run start:local
 ```
 
 The backend should be available at:
